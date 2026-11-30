@@ -1,6 +1,7 @@
 # depslib dependency file v1.0
-1795889069 source:d:\aiub\computer graphics\project for final\lasershooter\main.cpp
+1796061587 source:d:\aiub\computer graphics\project for final\lasershooter\main.cpp
 	<GL/glut.h>
+	<cmath>
 
 1791996388 c:\program files\codeblocks\mingw\x86_64-w64-mingw32\include\gl\glut.h
 	"freeglut_std.h"

@@ -1,4 +1,5 @@
 #include <GL/glut.h>
+#include <cmath>
 
 float mirrorAngle = 0.0f;
 
@@ -19,21 +20,48 @@ void drawMirror(){
 }
 
 void drawShooter(){
+    float PI = 3.14159265f;
+    float thetaRad = mirrorAngle * (PI / 180.0f);
+    float yHit = 0.82 - (0.02 / cos(thetaRad));
+
+    float reflectAngleDeg = 270.0f + (2.0f * mirrorAngle);
+    float reflectAngleRad = reflectAngleDeg * (PI / 180.0f);
+    float dx = cos(reflectAngleRad);
+    float dy = sin(reflectAngleRad);
+
+    float length = 3.0f;
+    float xEnd = 0.0f + length*dx;
+    float yEnd = yHit + length*dy;
+
+    float halfw = 0.008f;
+    float px = -dy * halfw;
+    float py = dx * halfw;
+
+    //incoming laser ray
     glColor3f(1.0f, 0.0f, 0.0f);
     glBegin(GL_QUADS);
-    glVertex2f(-0.008f, -0.72f);
-    glVertex2f(0.008f, -0.72f);
-    glVertex2f(0.008f, 0.80f);
-    glVertex2f(-0.008f, 0.80f);
+    glVertex2f(-halfw, -0.72f);
+    glVertex2f(halfw, -0.72f);
+    glVertex2f(halfw, yHit);
+    glVertex2f(-halfw, yHit);
     glEnd();
 
 
-    glColor3f(1.0f, 1.0f, 1.0f);
+    //deflected laser beam
+    glBegin(GL_QUADS);
+    glVertex2f(0.0f - px, yHit - py);
+    glVertex2f(0.0f + px, yHit + py);
+    glVertex2f(xEnd + px, yEnd + py);
+    glVertex2f(xEnd - px, yEnd - py);
+    glEnd();
 
+
+    //shooter
+    glColor3f(1.0f, 1.0f, 1.0f);
     glBegin(GL_QUADS);
     glVertex2f(-0.04f, -0.92f);
-    glVertex2f(0.04f, -0.92f);
-    glVertex2f(0.04f, -0.78f);
+    glVertex2f( 0.04f, -0.92f);
+    glVertex2f( 0.04f, -0.78f);
     glVertex2f(-0.04f, -0.78f);
     glEnd();
 
