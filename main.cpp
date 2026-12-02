@@ -87,14 +87,14 @@ void display() {
 
 void specialKeys(int key, int x, int y){
     if(key == GLUT_KEY_LEFT){
-        mirrorAngle += 5.0f;
+        mirrorAngle += 3.0f;
         if(mirrorAngle > 45.0f){
             mirrorAngle = 45.0f;
         }
     }
 
     else if(GLUT_KEY_RIGHT){
-        mirrorAngle -= 5.0f;
+        mirrorAngle -= 3.0f;
         if(mirrorAngle < -45.0f){
             mirrorAngle = -45.0f;
         }
