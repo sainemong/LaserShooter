@@ -1,2 +1,2 @@
-# A cool and simple laser shooting game developed for computer graphics course
+# A cool and simple laser shooting game developed for computer graphics course!
 
